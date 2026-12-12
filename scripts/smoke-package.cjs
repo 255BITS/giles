@@ -15,6 +15,12 @@ try {
   const fromConsumer = createRequire(path.join(root, 'package.json'));
   assert.equal(typeof fromConsumer('giles').build, 'function');
   assert.equal(fromConsumer('giles/package.json').version, source.version);
+  // Package-level overrides only apply in the root checkout. Verify the
+  // dependency actually selected by Stylus in the installed CLI.
+  const fromGiles = createRequire(fromConsumer.resolve('giles'));
+  const fromStylus = createRequire(fromGiles.resolve('stylus'));
+  assert.equal(fromStylus('glob/package.json').version, source.overrides.stylus.glob);
+
 
   const cli = path.join(root, 'node_modules', '.bin', 'giles');
   const run = (...args) => execFileSync(cli, args, { cwd: root, encoding: 'utf8' });

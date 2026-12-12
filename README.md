@@ -27,7 +27,7 @@ _npm is available by installing [nodejs](http://nodejs.org)_
 
 ### Build and release from source
 
-The current source requires Node.js 22.14 or newer. To verify a checkout,
+Use Node.js 22.24.0+, 24.24.0+ or 26.15.0+ on a supported release line. To verify a checkout,
 run `npm ci` and `npm test`. The package builds its JavaScript entry points
 during `npm pack`, so an installed copy needs no local CoffeeScript hook.
 The `.jade` and `.pug` compilers use Pug. Legacy `!!!` and relative
@@ -39,6 +39,9 @@ the tested archive when its version is absent from the npm registry.
 Use npm Trusted Publishing for repository `255BITS/giles`, workflow
 `publish.yml` and environment `npm`, with direct publishing enabled.
 The first successful publish must occur within two days of registering it.
+The CLI bundles Stylus so npm installs its tested glob dependency for
+consumers too. Root overrides alone apply only in this checkout. Run
+`npm ci` before packing and verify the archive with `scripts/smoke-package.cjs`.
 Use a new version in `package.json` and `package-lock.json` to release.
 
 ### To build static assets, recursively

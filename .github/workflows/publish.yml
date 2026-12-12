@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: ["22.14.0", "24.22.1"]
+        node: ["22.24.0", "24.24.0"]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,7 +31,7 @@ jobs:
           npm pack --pack-destination "$RUNNER_TEMP"
           node scripts/smoke-package.cjs "$RUNNER_TEMP/giles-$(node -p "require('./package.json').version").tgz"
       - uses: actions/upload-artifact@v4
-        if: matrix.node == '24.22.1' && github.repository == '255BITS/giles' && github.event_name == 'push' && github.ref == 'refs/heads/master'
+        if: matrix.node == '24.24.0' && github.repository == '255BITS/giles' && github.event_name == 'push' && github.ref == 'refs/heads/master'
         with:
           name: giles-npm
           path: ${{ runner.temp }}/giles-*.tgz
@@ -54,7 +54,7 @@ jobs:
     steps:
       - uses: actions/setup-node@v4
         with:
-          node-version: "24.22.1"
+          node-version: "24.24.0"
           registry-url: https://registry.npmjs.org
       - uses: actions/download-artifact@v4
         with:
