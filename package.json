@@ -33,7 +33,7 @@
   "dependencies": {
     "cli-color": "^2.0.4",
     "coffeescript": "^2.7.1",
-    "commander": "^14.0.3",
+    "commander": "^15.1.0",
     "connect": "^3.7.0",
     "iced-coffee-script": "^108.0.14",
     "marked": "^18.2.1",
@@ -47,7 +47,7 @@
   },
   "overrides": {
     "stylus": {
-      "glob": "14.0.9"
+      "glob": "15.0.8"
     }
   },
   "bundleDependencies": [

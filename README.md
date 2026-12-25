@@ -34,7 +34,7 @@ The `.jade` and `.pug` compilers use Pug. Legacy `!!!` and relative
 extensionless includes of existing `.jade` files are supported.
 
 The [release workflow](.github/workflows/publish.yml) tests the packed
-package on Node 22 and 24 on pull requests. A push to `master` publishes
+package on Node 22, 24 and 26 on pull requests. A push to `master` publishes
 the tested archive when its version is absent from the npm registry.
 Use npm Trusted Publishing for repository `255BITS/giles`, workflow
 `publish.yml` and environment `npm`, with direct publishing enabled.
