@@ -16,12 +16,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: ["22.24.0", "24.24.0"]
+        node: ["22.24.0", "24.24.0", "26.15.0"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
       - run: npm ci --ignore-scripts
@@ -30,7 +30,7 @@ jobs:
         run: |
           npm pack --pack-destination "$RUNNER_TEMP"
           node scripts/smoke-package.cjs "$RUNNER_TEMP/giles-$(node -p "require('./package.json').version").tgz"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: matrix.node == '24.24.0' && github.repository == '255BITS/giles' && github.event_name == 'push' && github.ref == 'refs/heads/master'
         with:
           name: giles-npm
@@ -52,11 +52,11 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "24.24.0"
           registry-url: https://registry.npmjs.org
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: giles-npm
       - name: Publish a new version using npm Trusted Publishing
